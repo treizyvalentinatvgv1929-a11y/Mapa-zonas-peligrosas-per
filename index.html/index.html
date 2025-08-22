@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interactivo de Zonas Peligrosas en Lima</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCZfceq-5ZKQDTUpre95gF1IT5HOInJruc&callback=initMap&libraries=geometry" async defer></script>
+    <script src="js/script.js"></script>
+</head>
+<body>
+
+<!-- Pantalla de inicio -->
+<div id="inicio">
+    <h1>Bienvenido al Mapa de Zonas Peligrosas de Lima</h1>
+    <p>Este mapa interactivo muestra zonas con distintos niveles de peligrosidad. Los puntos críticos palpitan para indicar el centro de cada zona.</p>
+    <button id="btnEmpezar">Empezar</button>
+</div>
+
+<!-- Cabecera y botón de instrucciones -->
+<div id="header">
+    <h1>Mapa de Zonas Peligrosas en Lima</h1>
+    <p>Haz clic sobre los círculos centrales para ver información.</p>
+    <button id="instrucciones" onclick="togglePopup()">Instrucciones</button>
+</div>
+
+<div id="popup">
+    <h3>Instrucciones</h3>
+    <p>Los colores indican el nivel de peligrosidad:</p>
+    <ul>
+        <li><strong>Rojo:</strong> Alto riesgo</li>
+        <li><strong>Amarillo:</strong> Riesgo medio</li>
+        <li><strong>Verde:</strong> Bajo riesgo</li>
+    </ul>
+    <p>Los círculos grandes muestran la zona y los círculos centrales palpitan para indicar el punto exacto.</p>
+    <p>Haz clic sobre el círculo central para ver el nombre del distrito y su nivel de riesgo.</p>
+    <button onclick="togglePopup()">Cerrar</button>
+</div>
+
+<!-- Mapa -->
+<div id="map"></div>
+
+<!-- Botón Emergencia -->
+<button id="btnEmergencia">
+    EMERGENCIA
+</button>
+
+<!-- Popup de Emergencias -->
+<div id="popupEmergencias">
+    <h3>Contactos de Emergencia</h3>
+    <div style="margin-bottom:10px;">
+        Policía Nacional (105)
+        <a href="tel:105" style="
+            display:inline-block; margin-left:10px; padding:5px 10px; 
+            background:#FF0000; color:white; text-decoration:none; border-radius:5px;">
+            LLAMAR
+        </a>
+    </div>
+    <div>
+        SAMU (106)
+        <a href="tel:106" style="
+            display:inline-block; margin-left:10px; padding:5px 10px; 
+            background:#FFA500; color:white; text-decoration:none; border-radius:5px;">
+            LLAMAR
+        </a>
+    </div>
+    <button onclick="toggleEmergencias()" style="
+        margin-top:10px; padding:5px 10px; background:#333; color:white; 
+        border:none; border-radius:5px; cursor:pointer;">Cerrar</button>
+</div>
+
+</body>
+</html>
